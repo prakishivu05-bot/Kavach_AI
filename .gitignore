@@ -1,0 +1,32 @@
+# Node modules
+ShieldSense/frontend/node_modules/
+ShieldSense/web/node_modules/
+
+# Expo and React Native
+ShieldSense/frontend/.expo/
+ShieldSense/frontend/.expo-shared/
+
+# Python
+ShieldSense/backend/__pycache__/
+ShieldSense/backend/*.pyc
+ShieldSense/backend/*.pyo
+ShieldSense/backend/*.pyd
+ShieldSense/backend/.Python
+ShieldSense/backend/env/
+ShieldSense/backend/.venv/
+ShieldSense/backend/venv/
+ShieldSense/backend/.pytest_cache/
+
+# Environment files
+ShieldSense/backend/.env
+ShieldSense/.env
+
+# Logs
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# OS files
+.DS_Store
+Thumbs.db

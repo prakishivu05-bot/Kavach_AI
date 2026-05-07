@@ -1,0 +1,64 @@
+"use client";
+// ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+// Waveform — Live Audio Waveform Visualizer
+// ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+import { useEffect, useRef } from "react";
+import { motion } from "framer-motion";
+
+interface WaveformProps {
+  intensity?: number; // 0.0 – 1.0
+  isActive?: boolean;
+  color?: string;
+  barCount?: number;
+  height?: number;
+}
+
+export default function Waveform({
+  intensity = 0.5,
+  isActive = true,
+  color = "#00f5ff",
+  barCount = 40,
+  height = 80,
+}: WaveformProps) {
+  return (
+    <div className="flex items-center gap-[3px]" style={{ height }}>
+      {Array.from({ length: barCount }).map((_, i) => {
+        const centerDist = Math.abs(i - barCount / 2) / (barCount / 2);
+        const baseHeight = (1 - centerDist * 0.5) * intensity;
+        const delay = (i / barCount) * 0.8;
+        const duration = 0.4 + Math.random() * 0.6;
+
+        return (
+          <motion.div
+            key={i}
+            className="rounded-full flex-shrink-0"
+            style={{
+              width: 3,
+              background: isActive
+                ? `linear-gradient(to top, ${color}40, ${color})`
+                : "rgba(255,255,255,0.1)",
+              boxShadow: isActive ? `0 0 6px ${color}60` : "none",
+            }}
+            animate={
+              isActive
+                ? {
+                    height: [
+                      Math.max(4, height * baseHeight * 0.3),
+                      Math.max(6, height * baseHeight * (0.6 + Math.random() * 0.4)),
+                      Math.max(4, height * baseHeight * 0.3),
+                    ],
+                  }
+                : { height: 4 }
+            }
+            transition={{
+              duration: isActive ? duration : 0.5,
+              repeat: isActive ? Infinity : 0,
+              delay: isActive ? delay : 0,
+              ease: "easeInOut",
+            }}
+          />
+        );
+      })}
+    </div>
+  );
+}
